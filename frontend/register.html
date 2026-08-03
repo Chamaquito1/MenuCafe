@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>NERO - Crear cuenta</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "outline": "#747878", "primary-container": "#1c1b1b", "surface-bright": "#f7f9fb",
+                        "on-surface": "#191c1e", "surface-tint": "#5f5e5e", "surface-container-lowest": "#ffffff",
+                        "surface-container": "#eceef0", "on-background": "#191c1e", "primary": "#000000",
+                        "surface-dim": "#d8dadc", "background": "#f7f9fb", "on-surface-variant": "#444748",
+                        "error": "#ba1a1a", "surface-container-high": "#e6e8ea", "primary-fixed": "#e5e2e1",
+                        "surface-variant": "#e0e3e5", "surface": "#f7f9fb", "outline-variant": "#c4c7c7",
+                        "on-primary": "#ffffff"
+                    },
+                    "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                    "spacing": { "md": "24px", "xl": "64px", "container-margin": "20px", "base": "8px", "lg": "40px", "gutter": "16px", "sm": "12px", "xs": "4px" },
+                    "fontFamily": { "body-lg": ["Manrope"], "headline-md": ["Manrope"], "headline-sm": ["Manrope"], "display-lg-mobile": ["Manrope"], "body-md": ["Manrope"], "body-sm": ["Manrope"], "label-caps": ["Manrope"] },
+                    "fontSize": {
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "display-lg-mobile": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+    body { min-height: max(884px, 100dvh); }
+    .hidden { display: none; }
+    .camera-frame {
+        position: relative;
+        width: 100%;
+        max-width: 320px;
+        aspect-ratio: 1 / 1;
+        border-radius: 1.5rem;
+        overflow: hidden;
+        background: #eceef0;
+        border: 2px solid #121212;
+    }
+    .camera-frame video { width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); }
+    .progress-ring { position: absolute; inset: 8px; border-radius: 1.2rem; border: 3px solid rgba(255,255,255,0.6); pointer-events: none; }
+</style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col antialiased">
+<header class="w-full top-0 bg-background flex justify-between items-center px-container-margin py-base w-full max-w-7xl mx-auto z-50">
+<a class="text-primary hover:opacity-70 transition-opacity active:scale-95 duration-200 w-10 h-10 flex items-center justify-center rounded-full" href="login.html">
+<span class="material-symbols-outlined">arrow_back</span>
+</a>
+<h1 class="font-display-lg-mobile text-display-lg-mobile tracking-tighter font-bold text-primary">NERO</h1>
+<div class="w-10 h-10"></div>
+</header>
+<main class="flex-1 flex flex-col items-center px-container-margin py-lg w-full max-w-md mx-auto">
+<div class="text-center mb-lg">
+<h2 class="font-headline-md text-headline-md text-primary mb-sm">Crea tu cuenta</h2>
+<p class="font-body-md text-body-md text-on-surface-variant" id="statusText">Ingresa tus datos y captura tu rostro para poder entrar con FaceID.</p>
+</div>
+
+<form class="w-full flex flex-col gap-sm mb-lg" id="accountForm">
+<input class="w-full rounded-lg border border-outline-variant px-sm py-sm font-body-md text-body-md bg-surface-container-lowest focus:border-primary focus:ring-0" id="regUsername" placeholder="Nombre de usuario" required="" type="text"/>
+<input class="w-full rounded-lg border border-outline-variant px-sm py-sm font-body-md text-body-md bg-surface-container-lowest focus:border-primary focus:ring-0" id="regPassword" minlength="4" placeholder="Contraseña" required="" type="password"/>
+</form>
+
+<div class="camera-frame mb-md" id="cameraFrame">
+<video autoplay="" id="regVideo" muted="" playsinline=""></video>
+<div class="progress-ring hidden" id="progressRing"></div>
+</div>
+
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-md text-center" id="captureStatus">Al enviar el formulario tomaremos 5 fotos automáticamente.</p>
+
+<button class="w-full h-12 rounded-full bg-primary text-on-primary font-body-sm text-body-sm font-semibold hover:bg-surface-tint transition-colors active:scale-95 disabled:opacity-50" form="accountForm" id="submitBtn" type="submit">Registrarme</button>
+</main>
+<script src="assets/js/api.js"></script>
+<script src="assets/js/register.js"></script>
+</body></html>

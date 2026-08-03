@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>NERO - Mis Pedidos</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "outline": "#747878", "primary-container": "#1c1b1b", "surface-bright": "#f7f9fb",
+                        "on-surface": "#191c1e", "surface-tint": "#5f5e5e", "surface-container-lowest": "#ffffff",
+                        "surface-container": "#eceef0", "on-background": "#191c1e", "primary": "#000000",
+                        "surface-dim": "#d8dadc", "background": "#f7f9fb", "on-surface-variant": "#444748",
+                        "error": "#ba1a1a", "surface-container-high": "#e6e8ea", "primary-fixed": "#e5e2e1",
+                        "surface-variant": "#e0e3e5", "surface": "#f7f9fb", "outline-variant": "#c4c7c7",
+                        "on-primary": "#ffffff"
+                    },
+                    "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                    "spacing": { "md": "24px", "xl": "64px", "container-margin": "20px", "base": "8px", "lg": "40px", "gutter": "16px", "sm": "12px", "xs": "4px" },
+                    "fontFamily": { "body-lg": ["Manrope"], "headline-md": ["Manrope"], "headline-sm": ["Manrope"], "display-lg-mobile": ["Manrope"], "body-md": ["Manrope"], "body-sm": ["Manrope"], "label-caps": ["Manrope"] },
+                    "fontSize": {
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "display-lg-mobile": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style> body { min-height: max(884px, 100dvh); } </style>
+</head>
+<body class="bg-background text-on-background min-h-screen font-body-md pb-[100px]">
+<header class="w-full top-0 bg-background pt-xl pb-md px-container-margin z-40 sticky">
+<h1 class="font-display-lg-mobile text-display-lg-mobile tracking-tighter font-bold text-primary">Mis Pedidos</h1>
+</header>
+<main class="px-container-margin max-w-lg mx-auto flex flex-col gap-sm" id="ordersList">
+<p class="font-body-sm text-on-surface-variant">Cargando pedidos…</p>
+</main>
+
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center px-md pb-md pt-sm shadow-[0_-8px_20px_0_rgba(0,0,0,0.04)] bg-surface-container-lowest z-50 rounded-t-xl">
+<a class="flex flex-col items-center justify-center text-outline gap-xs hover:text-primary transition-colors w-16" href="menu.html">
+<span class="material-symbols-outlined text-[24px]">coffee_maker</span>
+<span class="font-label-caps text-label-caps">Menu</span>
+</a>
+<div class="flex flex-col items-center justify-center text-primary font-bold gap-xs w-16">
+<span class="material-symbols-outlined text-[24px]" style="font-variation-settings: 'FILL' 1;">receipt_long</span>
+<span class="font-label-caps text-label-caps">Orders</span>
+</div>
+<a class="flex flex-col items-center justify-center text-outline gap-xs hover:text-primary transition-colors w-16" href="perfil.html">
+<span class="material-symbols-outlined text-[24px]">person</span>
+<span class="font-label-caps text-label-caps">Profile</span>
+</a>
+</nav>
+
+<script src="assets/js/api.js"></script>
+<script src="assets/js/orders.js"></script>
+</body></html>
